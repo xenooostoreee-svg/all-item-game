@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forge Future Store</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top right, #1e1b4b, #09090b 60%);
+            color: #f4f4f5;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(9, 9, 11, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-cart {
+            font-size: 1.2rem;
+            color: #f4f4f5;
+            cursor: pointer;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .nav-cart:hover {
+            color: #fbbf24;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 8rem 5% 4rem 5%;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(251, 191, 36, 0.05) 0%, transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            color: #a1a1aa;
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+
+        /* --- PRODUCT SECTION --- */
+        .products-container {
+            padding: 2rem 5% 6rem 5%;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #fbbf24;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        /* --- GLASSMORPHISM CARD --- */
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(251, 191, 36, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 220px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Placeholder icon jika belum ada gambar */
+        .card-img-container i {
+            font-size: 3.5rem;
+            color: rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover .card-img-container i {
+            color: rgba(251, 191, 36, 0.3);
+            transform: scale(1.1);
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #000;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .card-info h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #f4f4f5;
+        }
+
+        .card-info .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- PREMIUM BUTTON --- */
+        .btn-buy {
+            width: 100%;
+            background: #f4f4f5;
+            color: #09090b;
+            border: none;
+            padding: 1rem;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .btn-buy:hover {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #000;
+            box-shadow: 0 10px 20px rgba(251, 191, 36, 0.2);
+        }
+
+        /* --- RESPONSIVE ADJUSTMENT (MOBILE FRIENDLY) --- */
+        @media (max-width: 768px) {
+            nav { padding: 1rem 6%; }
+            .hero { padding: 7rem 6% 3rem 6%; }
+            .hero h1 { font-size: 2rem; }
+            .grid { grid-template-columns: 1fr; } /* Satu kolom di HP agar fokus */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">FORGE<span>FUTURE</span></div>
+        <div class="nav-cart">
+            <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>Koleksi Eksklusif, Kualitas Premium</h1>
+        <p>Temukan produk-produk pilihan terbaik dengan desain modern dan performa tanpa kompromi untuk masa depanmu.</p>
+    </section>
+
+    <!-- MAIN PRODUCTS -->
+    <section class="products-container">
+        <h2 class="section-title"><i class="fa-solid fa-bolt"></i> Produk Unggulan</h2>
+        
+        <div class="grid">
+            <!-- CARD 1 -->
+            <div class="card">
+                <div class="card-tag">Hot Item</div>
+                <div class="card-img-container">
+                    <!-- Kamu bisa ganti tag <i> di bawah dengan tag <img> jika sudah ada foto produk -->
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+                <div class="card-info">
+                    <h3>Premium Product Cyber X</h3>
+                    <div class="price">Rp 450.000</div>
+                    <button class="btn-buy" onclick="beliProduk('Premium Product Cyber X', '450.000')">
+                        <i class="fa-brands fa-whatsapp"></i> Beli Sekarang
+                    </button>
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="card">
+                <div class="card-tag">Terbatas</div>
+                <div class="card-img-container">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div class="card-info">
+                    <h3>Minimalist Obsidian Case</h3>
+                    <div class="price">Rp 275.000</div>
+                    <button class="btn-buy" onclick="beliProduk('Minimalist Obsidian Case', '275.000')">
+                        <i class="fa-brands fa-whatsapp"></i> Beli Sekarang
+                    </button>
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="card">
+                <div class="card-tag">Baru</div>
+                <div class="card-img-container">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="card-info">
+                    <h3>Futuristic Deskmat Matte</h3>
+                    <div class="price">Rp 199.000</div>
+                    <button class="btn-buy" onclick="beliProduk('Futuristic Deskmat Matte', '199.000')">
+                        <i class="fa-brands fa-whatsapp"></i> Beli Sekarang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JAVASCRIPT: INTEGRASI LINK WA AUTOMATIS -->
+    <script>
+        function beliProduk(namaProduk, harga) {
+            // Ganti nomor di bawah dengan nomor WhatsApp tokomu (gunakan format internasional tanpa '+')
+            const nomorWA = "628xxxxxxxxxx"; 
+            
+            const pesan = `Halo Forge Future, saya ingin memesan produk ini:\n\n` +
+                          `• *Produk:* ${namaProduk}\n` +
+                          `• *Harga:* Rp ${harga}\n\n` +
+                          `Mohon info detail untuk kelanjutan pembayarannya. Terima kasih!`;
+            
+            const linkWhatsApp = `https://api.whatsapp.com/send?phone=${nomorWA}&text=${encodeURIComponent(pesan)}`;
+            
+            // Membuka tab/aplikasi WhatsApp baru
+            window.open(linkWhatsApp, '_blank');
+        }
+    </script>
+
+</body>
+</html>
