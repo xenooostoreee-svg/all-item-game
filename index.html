@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Forge Future Store</title>
+    <title>Forge Future Store - Game Top Up</title>
     <!-- Google Fonts & Font Awesome Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -18,7 +18,7 @@
         }
 
         body {
-            background: radial-gradient(circle at top right, #1e1b4b, #09090b 60%);
+            background: radial-gradient(circle at top right, #1e1b4b, #09090b 70%);
             color: #f4f4f5;
             min-height: 100vh;
             overflow-x: hidden;
@@ -50,42 +50,36 @@
         }
 
         .logo span {
-            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            background: linear-gradient(135deg, #38bdf8, #0369a1); /* Warna Cyan ala Gaming */
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .nav-cart {
-            font-size: 1.2rem;
-            color: #f4f4f5;
-            cursor: pointer;
-            position: relative;
-            transition: 0.3s;
-        }
-
-        .nav-cart:hover {
-            color: #fbbf24;
-        }
-
         /* --- HERO SECTION --- */
         .hero {
-            padding: 8rem 5% 4rem 5%;
+            padding: 9rem 5% 4rem 5%;
             text-align: center;
-            background: radial-gradient(circle at center, rgba(251, 191, 36, 0.05) 0%, transparent 70%);
+            background: radial-gradient(circle at center, rgba(56, 189, 248, 0.07) 0%, transparent 70%);
         }
 
         .hero h1 {
             font-size: 2.5rem;
-            font-weight: 700;
+            font-weight: 800;
             margin-bottom: 1rem;
             line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
         }
 
         .hero p {
             color: #a1a1aa;
             font-size: 1rem;
             max-width: 600px;
-            margin: 0 auto 2rem auto;
+            margin: 0 auto;
         }
 
         /* --- PRODUCT SECTION --- */
@@ -103,116 +97,139 @@
         }
 
         .section-title i {
-            color: #fbbf24;
+            color: #38bdf8;
         }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
         }
 
-        /* --- GLASSMORPHISM CARD --- */
+        /* --- GAMING GLASSMORPHISM CARD --- */
         .card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
             border-radius: 24px;
             padding: 1.5rem;
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s, box-shadow 0.3s;
             position: relative;
-            overflow: hidden;
         }
 
         .card:hover {
             transform: translateY(-8px);
-            border-color: rgba(251, 191, 36, 0.3);
-            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(56, 189, 248, 0.4);
+            background: rgba(255, 255, 255, 0.04);
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.1);
         }
 
-        .card-img-container {
-            width: 100%;
-            height: 220px;
-            background: rgba(255, 255, 255, 0.02);
-            border-radius: 16px;
+        .card-header-game {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .game-icon {
+            width: 55px;
+            height: 55px;
+            background: rgba(56, 189, 248, 0.1);
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 1.5rem;
-            position: relative;
-            overflow: hidden;
+            font-size: 1.6rem;
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.2);
         }
 
-        /* Placeholder icon jika belum ada gambar */
-        .card-img-container i {
-            font-size: 3.5rem;
-            color: rgba(255, 255, 255, 0.1);
+        .game-title h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .game-title p {
+            font-size: 0.8rem;
+            color: #71717a;
+        }
+
+        /* --- SELECT NOMINAL TOP UP --- */
+        .nominal-select {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e4e4e7;
+            padding: 0.8rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            outline: none;
+            cursor: pointer;
             transition: 0.3s;
         }
 
-        .card:hover .card-img-container i {
-            color: rgba(251, 191, 36, 0.3);
-            transform: scale(1.1);
+        .nominal-select:focus {
+            border-color: #38bdf8;
         }
 
-        .card-tag {
-            position: absolute;
-            top: 1rem;
-            left: 1rem;
-            background: linear-gradient(135deg, #fbbf24, #f59e0b);
-            color: #000;
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            text-transform: uppercase;
+        .nominal-select option {
+            background: #09090b;
+            color: #fff;
         }
 
-        .card-info h3 {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: #f4f4f5;
-        }
-
-        .card-info .price {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #fbbf24;
-            margin-bottom: 1.5rem;
-        }
-
-        /* --- PREMIUM BUTTON --- */
+        /* --- GAMING BUTTON --- */
         .btn-buy {
             width: 100%;
-            background: #f4f4f5;
+            background: #fff;
             color: #09090b;
             border: none;
             padding: 1rem;
             border-radius: 14px;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.95rem;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            transition: 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            transition: 0.3s ease;
         }
 
         .btn-buy:hover {
-            background: linear-gradient(135deg, #fbbf24, #f59e0b);
-            color: #000;
-            box-shadow: 0 10px 20px rgba(251, 191, 36, 0.2);
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            color: #fff;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
         }
 
-        /* --- RESPONSIVE ADJUSTMENT (MOBILE FRIENDLY) --- */
+        /* --- INPUT FIELD FOR PLAYER ID --- */
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 0.9rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #38bdf8;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- RESPONSIVE --- */
         @media (max-width: 768px) {
-            nav { padding: 1rem 6%; }
-            .hero { padding: 7rem 6% 3rem 6%; }
             .hero h1 { font-size: 2rem; }
-            .grid { grid-template-columns: 1fr; } /* Satu kolom di HP agar fokus */
+            .grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -221,87 +238,129 @@
     <!-- NAVBAR -->
     <nav>
         <div class="logo">FORGE<span>FUTURE</span></div>
-        <div class="nav-cart">
-            <i class="fa-solid fa-bag-shopping"></i>
-        </div>
     </nav>
 
     <!-- HERO SECTION -->
     <section class="hero">
-        <h1>Koleksi Eksklusif, Kualitas Premium</h1>
-        <p>Temukan produk-produk pilihan terbaik dengan desain modern dan performa tanpa kompromi untuk masa depanmu.</p>
+        <h1>Top Up Game <span>Instant & Terpercaya</span></h1>
+        <p>Proses kilat 24 jam otomatis via WhatsApp. Pilih game favoritmu, masukkan ID, dan langsung meluncur ke akunmu.</p>
     </section>
 
     <!-- MAIN PRODUCTS -->
     <section class="products-container">
-        <h2 class="section-title"><i class="fa-solid fa-bolt"></i> Produk Unggulan</h2>
+        <h2 class="section-title"><i class="fa-solid fa-gamepad"></i> Game Populer</h2>
         
         <div class="grid">
-            <!-- CARD 1 -->
+            <!-- GAME CARD 1: MOBILE LEGENDS -->
             <div class="card">
-                <div class="card-tag">Hot Item</div>
-                <div class="card-img-container">
-                    <!-- Kamu bisa ganti tag <i> di bawah dengan tag <img> jika sudah ada foto produk -->
-                    <i class="fa-solid fa-cube"></i>
+                <div class="card-header-game">
+                    <div class="game-icon"><i class="fa-solid fa-shield-cat"></i></div>
+                    <div class="game-title">
+                        <h3>Mobile Legends</h3>
+                        <p>Diamonds Instant</p>
+                    </div>
                 </div>
-                <div class="card-info">
-                    <h3>Premium Product Cyber X</h3>
-                    <div class="price">Rp 450.000</div>
-                    <button class="btn-buy" onclick="beliProduk('Premium Product Cyber X', '450.000')">
-                        <i class="fa-brands fa-whatsapp"></i> Beli Sekarang
-                    </button>
+                
+                <div class="input-group">
+                    <input type="text" id="id-ml" placeholder="Masukkan ID (Zone ID)" required>
                 </div>
+
+                <select class="nominal-select" id="select-ml">
+                    <option value="86 Diamonds - Rp 20.000">86 Diamonds — Rp 20.000</option>
+                    <option value="172 Diamonds - Rp 40.000">172 Diamonds — Rp 40.000</option>
+                    <option value="257 Diamonds - Rp 60.000">257 Diamonds — Rp 60.000</option>
+                    <option value="706 Diamonds - Rp 165.000">706 Diamonds — Rp 165.000</option>
+                    <option value="Weekly Diamond Pass - Rp 30.000">Weekly Diamond Pass — Rp 30.000</option>
+                </select>
+
+                <button class="btn-buy" onclick="kirimOrder('Mobile Legends', 'id-ml', 'select-ml')">
+                    <i class="fa-brands fa-whatsapp"></i> Order Via WhatsApp
+                </button>
             </div>
 
-            <!-- CARD 2 -->
+            <!-- GAME CARD 2: FREE FIRE -->
             <div class="card">
-                <div class="card-tag">Terbatas</div>
-                <div class="card-img-container">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <div class="card-header-game">
+                    <div class="game-icon"><i class="fa-solid fa-fire"></i></div>
+                    <div class="game-title">
+                        <h3>Free Fire</h3>
+                        <p>Diamonds Kilat</p>
+                    </div>
                 </div>
-                <div class="card-info">
-                    <h3>Minimalist Obsidian Case</h3>
-                    <div class="price">Rp 275.000</div>
-                    <button class="btn-buy" onclick="beliProduk('Minimalist Obsidian Case', '275.000')">
-                        <i class="fa-brands fa-whatsapp"></i> Beli Sekarang
-                    </button>
+                
+                <div class="input-group">
+                    <input type="text" id="id-ff" placeholder="Masukkan Player ID" required>
                 </div>
+
+                <select class="nominal-select" id="select-ff">
+                    <option value="70 Diamonds - Rp 10.000">70 Diamonds — Rp 10.000</option>
+                    <option value="140 Diamonds - Rp 20.000">140 Diamonds — Rp 20.000</option>
+                    <option value="355 Diamonds - Rp 50.000">355 Diamonds — Rp 50.000</option>
+                    <option value="720 Diamonds - Rp 100.000">720 Diamonds — Rp 100.000</option>
+                </select>
+
+                <button class="btn-buy" onclick="kirimOrder('Free Fire', 'id-ff', 'select-ff')">
+                    <i class="fa-brands fa-whatsapp"></i> Order Via WhatsApp
+                </button>
             </div>
 
-            <!-- CARD 3 -->
+            <!-- GAME CARD 3: GENSHIN IMPACT -->
             <div class="card">
-                <div class="card-tag">Baru</div>
-                <div class="card-img-container">
-                    <i class="fa-solid fa-shield-halved"></i>
+                <div class="card-header-game">
+                    <div class="game-icon"><i class="fa-solid fa-star"></i></div>
+                    <div class="game-title">
+                        <h3>Genshin Impact</h3>
+                        <p>Genesis Crystals</p>
+                    </div>
                 </div>
-                <div class="card-info">
-                    <h3>Futuristic Deskmat Matte</h3>
-                    <div class="price">Rp 199.000</div>
-                    <button class="btn-buy" onclick="beliProduk('Futuristic Deskmat Matte', '199.000')">
-                        <i class="fa-brands fa-whatsapp"></i> Beli Sekarang
-                    </button>
+                
+                <div class="input-group">
+                    <input type="text" id="id-gi" placeholder="Masukkan UID & Server" required>
                 </div>
+
+                <select class="nominal-select" id="select-gi">
+                    <option value="Welkin Moon - Rp 75.000">Welkin Moon — Rp 75.000</option>
+                    <option value="300 Crystals - Rp 65.000">300 Crystals — Rp 65.000</option>
+                    <option value="980 Crystals - Rp 195.000">980 Crystals — Rp 195.000</option>
+                    <option value="1980 Crystals - Rp 400.000">1980 Crystals — Rp 400.000</option>
+                </select>
+
+                <button class="btn-buy" onclick="kirimOrder('Genshin Impact', 'id-gi', 'select-gi')">
+                    <i class="fa-brands fa-whatsapp"></i> Order Via WhatsApp
+                </button>
             </div>
         </div>
     </section>
 
-    <!-- JAVASCRIPT: INTEGRASI LINK WA AUTOMATIS -->
+    <!-- JAVASCRIPT: LOGIKA AMBIL DATA INPUT & KIRIM KE WA -->
     <script>
-        function beliProduk(namaProduk, harga) {
-            // Ganti nomor di bawah dengan nomor WhatsApp tokomu (gunakan format internasional tanpa '+')
+        function kirimOrder(namaGame, inputIdField, selectNominalField) {
+            // GANTI nomor di bawah dengan nomor WhatsApp tokomu (Gunakan format 62xxx)
             const nomorWA = "628xxxxxxxxxx"; 
             
-            const pesan = `Halo Forge Future, saya ingin memesan produk ini:\n\n` +
-                          `• *Produk:* ${namaProduk}\n` +
-                          `• *Harga:* Rp ${harga}\n\n` +
-                          `Mohon info detail untuk kelanjutan pembayarannya. Terima kasih!`;
+            // Ambil data dari input teks dan dropdown pilihan
+            const playerID = document.getElementById(inputIdField).value.trim();
+            const pilihanItem = document.getElementById(selectNominalField).value;
+            
+            // Validasi jika user belum isi ID
+            if (playerID === "") {
+                alert("Harap masukkan Player ID / UID terlebih dahulu!");
+                return;
+            }
+            
+            // Format Pesan rapi untuk dikirim
+            const pesan = `Halo Forge Future, saya mau top up Game:\n\n` +
+                          `🎮 *Game:* ${namaGame}\n` +
+                          `🆔 *Player ID:* ${playerID}\n` +
+                          `💎 *Paket:* ${pilihanItem}\n\n` +
+                          `Mohon diproses ya, terima kasih!`;
             
             const linkWhatsApp = `https://api.whatsapp.com/send?phone=${nomorWA}&text=${encodeURIComponent(pesan)}`;
             
-            // Membuka tab/aplikasi WhatsApp baru
+            // Buka WhatsApp di tab baru
             window.open(linkWhatsApp, '_blank');
         }
     </script>
 
 </body>
-</html>
+    </html>
